@@ -51,3 +51,22 @@ pub fn audit(p: &Pixmap) -> Audit {
         flat: bins.values().max().copied().unwrap_or(0) as f64 * 100. / base,
     }
 }
+
+/// Bytes a texture takes on the GPU, mipmaps included. The size of the PNG file says nothing about this.
+pub fn gpu_bytes(w: u32, h: u32, bits_per_pixel: u64, mipmaps: bool) -> u64 {
+    let (mut w, mut h, mut sum) = (w.max(1) as u64, h.max(1) as u64, 0);
+    loop {
+        // block formats store whole 4x4 blocks
+        let (bw, bh) = if bits_per_pixel < 32 { (w.next_multiple_of(4), h.next_multiple_of(4)) } else { (w, h) };
+        sum += bw * bh * bits_per_pixel / 8;
+        if !mipmaps || (w == 1 && h == 1) { return sum; }
+        (w, h) = ((w / 2).max(1), (h / 2).max(1));
+    }
+}
+
+/// Width and height from a PNG header, without decoding the picture.
+pub fn png_size(bytes: &[u8]) -> Option<(u32, u32)> {
+    let n = |i: usize| Some(u32::from_be_bytes(bytes.get(i..i + 4)?.try_into().ok()?));
+    (bytes.starts_with(b"\x89PNG\r\n\x1a\n") && bytes.get(12..16)? == b"IHDR").then_some(())?;
+    Some((n(16)?, n(20)?))
+}

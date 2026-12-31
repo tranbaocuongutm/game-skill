@@ -3,7 +3,7 @@
 # game-skill
 
 **Dạy AI của bạn làm video game vừa đẹp vừa nhanh.**<br>
-Godot 4.8 và Rust, từ ý tưởng đầu tiên tới lần kiểm cuối.
+Cả một studio gói trong những trang nhỏ: Godot 4.8 và Rust, từ ý tưởng đầu tiên tới sau phát hành.
 
 [![CI](https://github.com/tranbaocuongutm/game-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/tranbaocuongutm/game-skill/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/licence-MIT-2a78d6)](LICENSE)
@@ -54,24 +54,31 @@ Skill bắt AI làm theo thứ tự này, vì sai ở bước đầu thì sửa 
 
 Biểu đồ đo số mili giây mỗi khung khi vẽ 10.000 hình động, càng ngắn càng tốt. Gom hình vào chung một atlas đã được phần lớn lợi ích. MultiMesh ghi bằng GDScript, cách hay được khuyên, lại **chậm hơn** sprite thường. Bạn có thể tự chạy [phép đo](examples/godot-one-draw/README.md) trên máy mình.
 
-## Mười giai đoạn, mỗi lúc một trang
+## Cả một studio
 
-| Giai đoạn | AI làm xong thì có |
-|---|---|
-| [Ý tưởng](skills/game-skill/references/idea.md) | một câu, một vòng chơi, một rủi ro |
-| [Phác thảo](skills/game-skill/references/sketch.md) | khối xám mà chơi đã vui |
-| [Vẽ](skills/game-skill/references/draw.md) | hình làm bằng mã, lần nào cũng giống nhau |
-| [Phân loại](skills/game-skill/references/assets.md) | tên, atlas, nhóm tải |
-| [Render](skills/game-skill/references/render.md) | mỗi khung hình nằm trong ngân sách |
-| [Chuyển động](skills/game-skill/references/motion.md) | không gì tự hiện ra hay biến mất |
-| [Giao diện, âm thanh](skills/game-skill/references/ui-audio.md) | đọc được trên điện thoại nhỏ |
-| [Đánh giá](skills/game-skill/references/review.md) | ảnh được chấm điểm, ba chỗ cần sửa |
-| [Hậu kiểm](skills/game-skill/references/verify.md) | bằng chứng là game chạy được |
-| [Tự học](skills/game-skill/references/evolve.md) | skill tốt hơn lúc đầu |
+![Sáu bàn làm việc với các trang của mình, và vòng quay lại từ đầu](docs/studio.vi.svg)
+
+| Bàn | Trang | Làm xong thì có |
+|---|---|---|
+| **Chỉ đạo** | [tư duy làm game](skills/game-skill/references/think.md) · [chiến lược](skills/game-skill/references/strategy.md) · [ý tưởng](skills/game-skill/references/idea.md) · [vận hành studio](skills/game-skill/references/studio.md) | một trang ghi rõ làm game nào, lớn cỡ nào, khi nào dừng |
+| **Thiết kế** | [màn chơi](skills/game-skill/references/levels.md) · [cân bằng](skills/game-skill/references/balance.md) · [cốt truyện](skills/game-skill/references/story.md) · [điều khiển](skills/game-skill/references/feel.md) | lựa chọn luôn đáng cân nhắc, có mô phỏng chứng minh |
+| **Kỹ thuật** | [kiến trúc](skills/game-skill/references/code.md) · [bộ nhớ](skills/game-skill/references/memory.md) · [nhân vật AI](skills/game-skill/references/actors.md) · [nhiều người chơi](skills/game-skill/references/network.md) | luật chơi kiểm được, bộ nhớ được trả lại |
+| **Mỹ thuật** | [phác thảo](skills/game-skill/references/sketch.md) · [vẽ](skills/game-skill/references/draw.md) · [3D](skills/game-skill/references/models3d.md) · [phân loại](skills/game-skill/references/assets.md) · [render](skills/game-skill/references/render.md) · [chuyển động](skills/game-skill/references/motion.md) | một phong cách, nằm trong ngân sách khung hình |
+| **Giao diện** | [màn hình, âm thanh](skills/game-skill/references/ui-audio.md) · [dễ tiếp cận, đa ngôn ngữ](skills/game-skill/references/access.md) | ai cũng đọc được và chơi được |
+| **Phát hành** | [đánh giá](skills/game-skill/references/review.md) · [hậu kiểm](skills/game-skill/references/verify.md) · [nhiều phiên bản](skills/game-skill/references/builds.md) · [ra mắt](skills/game-skill/references/launch.md) · [sau phát hành](skills/game-skill/references/live.md) | bằng chứng, bản phát hành, và đường lui |
+| **Tự học** | [cải tiến](skills/game-skill/references/evolve.md) | skill tốt hơn lúc đầu |
 
 Tra khi cần: [Godot 4.8](skills/game-skill/references/godot-48.md) · [Rust trong Godot](skills/game-skill/references/gdext.md) · [wgpu 31, Bevy 0.20](skills/game-skill/references/rust-engines.md) · [xuất web](skills/game-skill/references/web.md)
 
-**Ít tốn token.** [Trang điều hướng](skills/game-skill/SKILL.md) khoảng 1.000 token. Mỗi trang còn lại dưới 1.800, chỉ mở khi tới giai đoạn đó. CI tự kiểm mức này.
+**Ít tốn token.** [Trang điều hướng](skills/game-skill/SKILL.md) khoảng 1.300 token. Mỗi trang còn lại dưới 1.800, chỉ mở khi tới giai đoạn đó. CI tự kiểm mức này.
+
+## Một game, nhiều phiên bản
+
+```bash
+GODOT=/đường/dẫn/godot python3 tools/build.py examples/godot-builds --jobs 3
+```
+
+Web, Linux, máy cầm tay, Windows và bản demo cho Mac từ một dự án, mất 17 giây trên laptop. Mỗi bản có dung lượng, mã kiểm và commit. [Dự án mẫu](examples/godot-builds/README.md) còn có ba mức đồ hoạ và bài kiểm rò bộ nhớ để chép dùng.
 
 ## Bộ công cụ
 
@@ -91,6 +98,7 @@ cargo run --release -- audit /tmp/art/contact.png
 | `pack` | cắt viền các file PNG rồi gom vào atlas |
 | `sheet` | xếp mọi PNG lên một trang |
 | `audit` | tương phản, bảng màu, độ phủ bằng số |
+| `mem` | bộ nhớ ảnh của cả thư mục, có mức trần |
 | `diff` | báo lỗi khi hình đổi quá nhiều |
 
 ## Đóng góp
@@ -98,7 +106,7 @@ cargo run --release -- audit /tmp/art/contact.png
 Mỗi pull request một bài học, có bằng chứng. Đọc [cách skill tự học](skills/game-skill/references/evolve.md), rồi chạy:
 
 ```bash
-python3 tools/test_check.py && python3 tools/check.py
+python3 tools/test_check.py && python3 tools/test_build.py && python3 tools/check.py
 ```
 
 [MIT](LICENSE) cho cả mã, chữ và hình.

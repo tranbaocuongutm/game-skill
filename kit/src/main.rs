@@ -6,7 +6,8 @@ const HELP: &str = "game-kit demo  <out dir> [scale]     draw the sample art, at
 game-kit pack  <png dir> <out dir>       trim and pack PNG files (anchor: bottom centre)
 game-kit sheet <png dir> <out.png>       every PNG on one page
 game-kit diff  <a.png> <b.png> [max %] [map.png]   exit 1 when more pixels changed than allowed (0.5)
-game-kit audit <file.png>...             contrast, palette and coverage as numbers";
+game-kit audit <file.png>...             contrast, palette and coverage as numbers
+game-kit mem   <dir> [limit MB]          GPU memory of every PNG below a folder; exit 1 above the limit";
 
 fn load(dir: &str) -> Result<Vec<Sprite>, Box<dyn Error>> {
     let mut files: Vec<_> = fs::read_dir(dir)?.filter_map(|f| f.ok().map(|f| f.path())).filter(|p| p.extension().is_some_and(|e| e == "png")).collect();
@@ -22,6 +23,39 @@ fn save(all: Vec<Sprite>, dir: &str) -> Result<(), Box<dyn Error>> {
     pm.save_png(Path::new(dir).join("atlas.png"))?;
     fs::write(Path::new(dir).join("atlas.json"), json)?;
     println!("{n} sprites, atlas {}x{}", pm.width(), pm.height());
+    Ok(())
+}
+
+fn pngs(dir: &Path, out: &mut Vec<std::path::PathBuf>) -> std::io::Result<()> {
+    for e in fs::read_dir(dir)? {
+        let e = e?;
+        let name = e.file_name();
+        if e.file_type()?.is_dir() {
+            if !name.to_string_lossy().starts_with('.') && name != "target" { pngs(&e.path(), out)?; }
+        } else if e.path().extension().is_some_and(|x| x == "png") { out.push(e.path()); }
+    }
+    Ok(())
+}
+
+fn mem(dir: &str, limit: Option<f64>) -> Result<(), Box<dyn Error>> {
+    let mut files = Vec::new();
+    pngs(Path::new(dir), &mut files)?;
+    let mut rows = Vec::new();
+    for f in files {
+        use std::io::Read;
+        let mut head = Vec::new();
+        fs::File::open(&f)?.take(24).read_to_end(&mut head)?;
+        match measure::png_size(&head) {
+            Some((w, h)) => rows.push((measure::gpu_bytes(w, h, 32, true), measure::gpu_bytes(w, h, 8, true), w, h, f)),
+            None => eprintln!("not a PNG: {}", f.display()),
+        }
+    }
+    rows.sort_by(|a, b| b.0.cmp(&a.0).then(a.4.cmp(&b.4)));
+    let mb = |b: u64| b as f64 / 1048576.;
+    for r in rows.iter().take(10) { println!("{:8.2} MB  {}x{}  {}", mb(r.0), r.2, r.3, r.4.display()); }
+    let (raw, packed) = rows.iter().fold((0, 0), |s, r| (s.0 + r.0, s.1 + r.1));
+    println!("{} files, all loaded: {:.1} MB uncompressed, {:.1} MB as BC7 or ASTC 4x4, mipmaps included", rows.len(), mb(raw), mb(packed));
+    if limit.is_some_and(|l| mb(raw) > l) { eprintln!("over the limit of {} MB", limit.unwrap()); std::process::exit(1) }
     Ok(())
 }
 
@@ -41,6 +75,8 @@ fn main() -> Result<(), Box<dyn Error>> {
             if d.changed > max { std::process::exit(1) }
             Ok(())
         }
+        ["mem", dir] => mem(dir, None),
+        ["mem", dir, limit] => mem(dir, Some(limit.parse()?)),
         ["audit", ref files @ ..] if !files.is_empty() => {
             for f in files {
                 let a = measure::audit(&Pixmap::load_png(f)?);

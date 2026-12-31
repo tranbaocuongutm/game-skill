@@ -1,0 +1,9 @@
+{
+  "builds": [
+    { "id": "web", "preset": "web", "file": "index.html", "max_mb": 45 },
+    { "id": "linux", "preset": "linux", "file": "game.x86_64", "max_mb": 90 },
+    { "id": "handheld", "preset": "handheld", "file": "game.arm64", "max_mb": 90, "size_limit": 512 },
+    { "id": "windows", "preset": "windows", "file": "game.exe", "max_mb": 120 },
+    { "id": "mac-demo", "preset": "mac_demo", "file": "game.zip", "max_mb": 90 }
+  ]
+}

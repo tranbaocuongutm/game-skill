@@ -1,29 +1,25 @@
 ---
 name: game-skill
-description: Make video games with Godot 4.8 and Rust, from idea to verified release. Covers concept, sketch, code-drawn art, asset sorting and atlases, fast and beautiful 2D/3D rendering, motion, UI, audio, web export, visual review and post-checks. Use when designing, drawing, building, optimising, reviewing or porting a game, or when a game looks flat, stutters, or loads slowly.
+description: A complete game studio for AI agents, using Godot 4.8 and Rust. Covers design thinking, strategy and scope, concept, sketch, code-drawn art, 3D, levels, balance, story, controls, AI characters, architecture, memory, fast 2D/3D rendering, UI, audio, multiplayer, accessibility, review, testing, exporting many versions, launch and live updates. Use when planning, designing, drawing, building, optimising, exporting, reviewing or releasing a game, or when a game is dull, looks flat, stutters, leaks memory or loads slowly.
 license: MIT
 ---
 
 # Game skill
 
-Work through the stages in order. Open **only** the reference for the stage you are in; each is under 1,800 tokens.
+A studio in small pages. Find your row, open **only** that page (each under 1,800 tokens), do the work, check its "Done when".
 
-| Stage | You leave with | Read |
-|---|---|---|
-| 1 Idea | one sentence, one loop, one risk | [idea](references/idea.md) |
-| 2 Sketch | grey boxes that are already fun, a picked look | [sketch](references/sketch.md) |
-| 3 Draw | assets made by code, repeatable | [draw](references/draw.md) |
-| 4 Sort | names, atlases, load groups | [assets](references/assets.md) |
-| 5 Render | the frame inside its budget | [render](references/render.md) |
-| 6 Move | nothing pops in or out | [motion](references/motion.md) |
-| 7 Interface, sound | readable at 320 px, one audio owner | [ui-audio](references/ui-audio.md) |
-| 8 Review | a scored picture, three fixes | [review](references/review.md) |
-| 9 Verify | proof that it runs | [verify](references/verify.md) |
-| 10 Learn | the skill is better than before | [evolve](references/evolve.md) |
+**New game:** think, strategy, idea, sketch, then a playable slice, then the rest. **Existing game:** go straight to the row that hurts.
 
-Look up when needed: [Godot 4.8 changes](references/godot-48.md) · [Rust inside Godot](references/gdext.md) · [wgpu, Bevy](references/rust-engines.md) · [web export](references/web.md)
-
-A small request enters at its own stage: "it stutters" is 5 then 9, "it looks flat" is 8 then 3.
+| Desk | Page: what it settles |
+|---|---|
+| **Direct** | [think](references/think.md): why a game works or is dull · [strategy](references/strategy.md): which game, how big, gates, when to stop · [idea](references/idea.md): one sentence, one loop, one risk · [studio](references/studio.md): roles, notes, several agents at once |
+| **Design** | [levels](references/levels.md): teaching, pacing, generation · [balance](references/balance.md): economy, curves, simulation · [story](references/story.md): world, dialogue · [feel](references/feel.md): controls, forgiveness |
+| **Build** | [code](references/code.md): layers, state, saves · [memory](references/memory.md): budgets, lifetimes, leaks · [actors](references/actors.md): AI characters, crowds · [network](references/network.md): multiplayer, servers |
+| **Art** | [sketch](references/sketch.md): grey box, look · [draw](references/draw.md): art by code · [models3d](references/models3d.md): 3D assets · [assets](references/assets.md): names, atlases · [render](references/render.md): fast, then beautiful · [motion](references/motion.md): nothing pops |
+| **Interface** | [ui-audio](references/ui-audio.md): screens, sound · [access](references/access.md): everyone, every language |
+| **Ship** | [review](references/review.md): score the picture · [verify](references/verify.md): prove it runs · [builds](references/builds.md): many versions, one command · [launch](references/launch.md): page, rollout · [live](references/live.md): after release |
+| **Learn** | [evolve](references/evolve.md): improve this skill |
+| **Look up** | [Godot 4.8](references/godot-48.md) · [Rust in Godot](references/gdext.md) · [wgpu, Bevy](references/rust-engines.md) · [web](references/web.md) |
 
 ## Defaults
 
@@ -61,7 +57,8 @@ A small request enters at its own stage: "it stutters" is 5 then 9, "it looks fl
 | `sheet <png dir> <out.png>` | every PNG on one page |
 | `audit <png>...` | contrast, palette, coverage as numbers |
 | `diff <a> <b> [max %] [map.png]` | exit 1 when the picture changed too much |
+| `mem <dir> [limit MB]` | texture memory of a folder; exit 1 above the limit |
 
-`examples/godot-one-draw/` draws one scene five ways and prints the cost of each. Copy `swarm.gd` from it.
+`tools/build.py` exports every version of a game. `examples/godot-one-draw/` draws one scene five ways with the cost of each. `examples/godot-builds/` has quality tiers, a demo edition and a leak test to copy.
 
 If only this skill folder was installed, the tools are at https://github.com/tranbaocuongutm/game-skill

@@ -79,3 +79,14 @@ fn audit_ignores_soft_edges_but_not_a_real_rainbow() {
     }
     assert!(measure::audit(&p).smells().iter().any(|s| s.contains("palette")));
 }
+
+#[test]
+fn texture_memory_counts_mipmaps_and_blocks() {
+    assert_eq!(measure::gpu_bytes(4096, 4096, 32, false), 64 << 20);
+    assert_eq!(measure::gpu_bytes(4, 2, 32, true), 4 * (8 + 2 + 1));
+    assert_eq!(measure::gpu_bytes(5, 5, 8, false), 64); // two 4x4 blocks each way
+    assert_eq!(measure::gpu_bytes(4, 4, 8, true), 48); // 4x4, 2x2 and 1x1 take a block each
+    let png = solid("a", 7, 3, 9).pm.encode_png().unwrap();
+    assert_eq!(measure::png_size(&png), Some((7, 3)));
+    assert_eq!(measure::png_size(b"no"), None);
+}

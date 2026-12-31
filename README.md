@@ -3,7 +3,7 @@
 # game-skill
 
 **Teach your AI agent to make video games that look good and run fast.**<br>
-Godot 4.8 and Rust, from first idea to final check.
+A complete game studio in small pages: Godot 4.8 and Rust, from first idea to life after release.
 
 [![CI](https://github.com/tranbaocuongutm/game-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/tranbaocuongutm/game-skill/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/licence-MIT-2a78d6)](LICENSE)
@@ -54,24 +54,31 @@ The skill makes an agent work in this order, because mistakes are cheapest at th
 
 Sharing one atlas is most of the win. A MultiMesh filled from GDScript, which is often recommended, is **slower** than plain sprites. Run the [benchmark](examples/godot-one-draw/README.md) on your own machine.
 
-## Ten stages, one page at a time
+## A whole studio
 
-| Stage | The agent leaves with |
-|---|---|
-| [Idea](skills/game-skill/references/idea.md) | one sentence, one loop, one risk |
-| [Sketch](skills/game-skill/references/sketch.md) | grey boxes that are already fun |
-| [Draw](skills/game-skill/references/draw.md) | art made by code, the same every time |
-| [Sort](skills/game-skill/references/assets.md) | names, atlases, load groups |
-| [Render](skills/game-skill/references/render.md) | the frame inside its budget |
-| [Move](skills/game-skill/references/motion.md) | nothing pops in or out |
-| [Interface, sound](skills/game-skill/references/ui-audio.md) | readable on a small phone |
-| [Review](skills/game-skill/references/review.md) | a scored picture, three fixes |
-| [Verify](skills/game-skill/references/verify.md) | proof that it runs |
-| [Learn](skills/game-skill/references/evolve.md) | a better skill than before |
+![Six desks with their pages, and a loop from release back to the start](docs/studio.svg)
+
+| Desk | Pages | You leave with |
+|---|---|---|
+| **Direct** | [why games work](skills/game-skill/references/think.md) · [strategy](skills/game-skill/references/strategy.md) · [idea](skills/game-skill/references/idea.md) · [running the studio](skills/game-skill/references/studio.md) | a page that says which game, how big, and when to stop |
+| **Design** | [levels](skills/game-skill/references/levels.md) · [balance](skills/game-skill/references/balance.md) · [story](skills/game-skill/references/story.md) · [controls](skills/game-skill/references/feel.md) | choices that stay interesting, shown by simulation |
+| **Build** | [architecture](skills/game-skill/references/code.md) · [memory](skills/game-skill/references/memory.md) · [AI characters](skills/game-skill/references/actors.md) · [multiplayer](skills/game-skill/references/network.md) | rules you can test, memory that comes back |
+| **Art** | [sketch](skills/game-skill/references/sketch.md) · [draw](skills/game-skill/references/draw.md) · [3D](skills/game-skill/references/models3d.md) · [sort](skills/game-skill/references/assets.md) · [render](skills/game-skill/references/render.md) · [motion](skills/game-skill/references/motion.md) | one look, inside the frame budget |
+| **Interface** | [screens, sound](skills/game-skill/references/ui-audio.md) · [access, languages](skills/game-skill/references/access.md) | a game everyone can read and play |
+| **Ship** | [review](skills/game-skill/references/review.md) · [verify](skills/game-skill/references/verify.md) · [many versions](skills/game-skill/references/builds.md) · [launch](skills/game-skill/references/launch.md) · [after release](skills/game-skill/references/live.md) | proof, releases, and a way back |
+| **Learn** | [evolve](skills/game-skill/references/evolve.md) | a better skill than before |
 
 Look up when needed: [Godot 4.8](skills/game-skill/references/godot-48.md) · [Rust in Godot](skills/game-skill/references/gdext.md) · [wgpu 31, Bevy 0.20](skills/game-skill/references/rust-engines.md) · [web export](skills/game-skill/references/web.md)
 
-**Light on tokens.** The [router](skills/game-skill/SKILL.md) is about 1,000 tokens. Each page is under 1,800 and is opened only when its stage comes. A check in CI keeps it that way.
+**Light on tokens.** The [router](skills/game-skill/SKILL.md) is about 1,300 tokens. Each page is under 1,800 and is opened only when its stage comes. A check in CI keeps it that way.
+
+## One game, many versions
+
+```bash
+GODOT=/path/to/godot python3 tools/build.py examples/godot-builds --jobs 3
+```
+
+Web, Linux, handheld, Windows and a Mac demo from one project, in 17 seconds on a laptop. Each comes with its size, checksum and commit. The [example](examples/godot-builds/README.md) also has quality tiers and a leak test to copy.
 
 ## The kit
 
@@ -91,6 +98,7 @@ cargo run --release -- audit /tmp/art/contact.png
 | `pack` | trims PNG files and packs them into an atlas |
 | `sheet` | puts every PNG on one page |
 | `audit` | contrast, palette and coverage as numbers |
+| `mem` | texture memory of a folder, with a limit |
 | `diff` | fails when a picture changed too much |
 
 ## Contribute
@@ -98,7 +106,7 @@ cargo run --release -- audit /tmp/art/contact.png
 One lesson per pull request, with evidence. Read [how the skill learns](skills/game-skill/references/evolve.md), then run:
 
 ```bash
-python3 tools/test_check.py && python3 tools/check.py
+python3 tools/test_check.py && python3 tools/test_build.py && python3 tools/check.py
 ```
 
 [MIT](LICENSE) for code, text and art.
