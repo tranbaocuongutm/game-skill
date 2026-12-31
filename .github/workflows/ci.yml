@@ -15,6 +15,7 @@ jobs:
       - run: python3 tools/test_check.py
       - run: python3 tools/test_build.py
       - run: python3 tools/studio_map.py && git diff --exit-code docs/studio.svg docs/studio.vi.svg
+      - run: python3 tools/pack.py --check
       - run: python3 tools/check.py
 
   kit:

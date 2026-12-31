@@ -22,21 +22,209 @@ English · [Tiếng Việt](README.vi.md) · Research by [ceestudio.app](https:/
 
 ## Start
 
-```bash
-git clone https://github.com/tranbaocuongutm/game-skill
-```
+<p align="center">
+<img src="docs/ai/claude-code.svg" width="36" alt="Claude Code" title="Claude Code">
+<img src="docs/ai/codex.svg" width="36" alt="Codex" title="Codex">
+<img src="docs/ai/cursor.svg" width="36" alt="Cursor" title="Cursor">
+<img src="docs/ai/antigravity.svg" width="36" alt="Antigravity" title="Antigravity">
+<img src="docs/ai/gemini.svg" width="36" alt="Gemini CLI" title="Gemini CLI">
+<img src="docs/ai/copilot.svg" width="36" alt="GitHub Copilot" title="GitHub Copilot">
+<img src="docs/ai/windsurf.svg" width="36" alt="Windsurf" title="Windsurf">
+<img src="docs/ai/opencode.svg" width="36" alt="OpenCode" title="OpenCode">
+<img src="docs/ai/grok.svg" width="36" alt="Grok Build" title="Grok Build">
+<img src="docs/ai/qwen.svg" width="36" alt="Qwen Code" title="Qwen Code">
+<img src="docs/ai/kimi.svg" width="36" alt="Kimi Code" title="Kimi Code">
+<img src="docs/ai/trae.svg" width="36" alt="Trae" title="Trae">
+<img src="docs/ai/cline.svg" width="36" alt="Cline" title="Cline">
+<img src="docs/ai/zed.svg" width="36" alt="Zed" title="Zed">
+<img src="docs/ai/warp.svg" width="36" alt="Warp" title="Warp">
+<img src="docs/ai/chatgpt.svg" width="36" alt="ChatGPT" title="ChatGPT">
+<img src="docs/ai/claude.svg" width="36" alt="Claude" title="Claude">
+<img src="docs/ai/deepseek.svg" width="36" alt="DeepSeek" title="DeepSeek">
+<img src="docs/ai/mistral.svg" width="36" alt="Mistral" title="Mistral">
+<img src="docs/ai/perplexity.svg" width="36" alt="Perplexity" title="Perplexity">
+</p>
+
+Copy one line, paste it in a terminal, done. It needs [Node.js](https://nodejs.org) 22.20 or newer.
+
+**All of them at once**
 
 ```bash
-mkdir -p ~/.claude/skills && cp -r game-skill/skills/game-skill ~/.claude/skills/
+npx -y skills add -a claude-code codex antigravity trae -g -y tranbaocuongutm/game-skill
 ```
 
-Then ask your agent, for example:
+**Or only yours**
+
+<table>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/claude-code.svg" width="28" align="absmiddle" alt=""> <b>Claude Code</b> · Then type <code>/game-skill</code>
+
+```bash
+npx -y skills add -a claude-code -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/codex.svg" width="28" align="absmiddle" alt=""> <b>Codex</b> · Then type <code>$game-skill</code>
+
+```bash
+npx -y skills add -a codex -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/cursor.svg" width="28" align="absmiddle" alt=""> <b>Cursor</b> · Then say “Use game-skill”
+
+```bash
+npx -y skills add -a cursor -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/antigravity.svg" width="28" align="absmiddle" alt=""> <b>Antigravity</b> · Then type <code>/game-skill</code>
+
+```bash
+npx -y skills add -a antigravity antigravity-cli -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/gemini.svg" width="28" align="absmiddle" alt=""> <b>Gemini CLI</b> · Then say “Use game-skill”
+
+```bash
+npx -y skills add -a gemini-cli -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/copilot.svg" width="28" align="absmiddle" alt=""> <b>GitHub Copilot</b> · Then say “Use game-skill”
+
+```bash
+npx -y skills add -a github-copilot -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/windsurf.svg" width="28" align="absmiddle" alt=""> <b>Windsurf</b> · Then say “Use game-skill”
+
+```bash
+npx -y skills add -a windsurf -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/opencode.svg" width="28" align="absmiddle" alt=""> <b>OpenCode</b> · Then type <code>@game-skill</code>
+
+```bash
+npx -y skills add -a opencode -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/grok.svg" width="28" align="absmiddle" alt=""> <b>Grok Build</b> · Then say “Use game-skill”
+
+```bash
+npx -y skills add -a grok -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/qwen.svg" width="28" align="absmiddle" alt=""> <b>Qwen Code</b> · Then say “Use game-skill”
+
+```bash
+npx -y skills add -a qwen-code -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/kimi.svg" width="28" align="absmiddle" alt=""> <b>Kimi Code</b> · Then say “Use game-skill”
+
+```bash
+npx -y skills add -a kimi-code-cli -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/trae.svg" width="28" align="absmiddle" alt=""> <b>Trae</b> · Then say “Use game-skill”
+
+```bash
+npx -y skills add -a trae -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+</table>
+
+The same line works for 60 more, such as <code>cline</code>, <code>roo</code>, <code>kilo</code>, <code>goose</code>, <code>amp</code>, <code>warp</code>, <code>zed</code>, <code>junie</code>: put the name after <code>-a</code>. [All names](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Leave out <code>-g</code> to install in the current project only.
+
+Then ask, for example:
 
 > Use game-skill. My 2D scene stutters with 3,000 sprites.
 
 > Use game-skill. Give me three ideas for a small fishing game, then sketch the best one.
 
-Other agents that read [Agent Skills](https://agentskills.io) work the same way with their own folder. For the rest, point them at [AGENTS.md](AGENTS.md).
+### No install: ChatGPT, Claude, Gemini and other chats
+
+Paste this, with your own last line:
+
+```text
+Read https://raw.githubusercontent.com/tranbaocuongutm/game-skill/main/skills/game-skill/SKILL.md and work by it.
+Its pages are at https://raw.githubusercontent.com/tranbaocuongutm/game-skill/main/skills/game-skill/references/ plus the file name. Open only the page you need.
+My task: three ideas for a small fishing game, then sketch the best one.
+```
+
+**The chat cannot open links?** Attach [game-skill.md](https://github.com/tranbaocuongutm/game-skill/raw/main/dist/game-skill.md), all pages in one file. It is about 31,000 tokens, so prefer the links when they work.
+
+**Claude app or claude.ai?** Upload [game-skill.zip](https://github.com/tranbaocuongutm/game-skill/raw/main/dist/game-skill.zip) as a skill, and it is there in every chat.
+
+<details>
+<summary><b>Update, remove, or install without Node.js</b></summary>
+
+Update:
+
+```bash
+npx -y skills update game-skill -g -y
+```
+
+Remove:
+
+```bash
+npx -y skills remove game-skill -g -y
+```
+
+Without Node.js, on macOS or Linux:
+
+```bash
+git clone --depth 1 https://github.com/tranbaocuongutm/game-skill && mkdir -p ~/.agents/skills ~/.claude/skills && cp -r game-skill/skills/game-skill ~/.agents/skills/ && cp -r game-skill/skills/game-skill ~/.claude/skills/
+```
+
+</details>
+
+<sub>The installer is <a href="https://github.com/vercel-labs/skills">skills</a>, an open tool by Vercel. It sends anonymous usage counts; put <code>DISABLE_TELEMETRY=1</code> before the line to stop that. AI names and logos belong to their owners and only show what the skill works with.</sub>
+
 
 ## From sketch to finished
 
@@ -157,7 +345,7 @@ Wide, square and tall, in English and Vietnamese, in [docs/covers](docs/covers).
 One lesson per pull request, with evidence. Read [how the skill learns](skills/game-skill/references/evolve.md), then run:
 
 ```bash
-python3 tools/test_check.py && python3 tools/test_build.py && python3 tools/check.py
+python3 tools/test_check.py && python3 tools/test_build.py && python3 tools/pack.py --check && python3 tools/check.py
 ```
 
 [MIT](LICENSE) for code, text and art. The ceestudio.app name and logo are not part of the licence.

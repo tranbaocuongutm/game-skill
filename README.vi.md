@@ -22,13 +22,163 @@ Cả một studio gói trong những trang nhỏ: Godot 4.8 và Rust, từ ý t�
 
 ## Bắt đầu
 
-```bash
-git clone https://github.com/tranbaocuongutm/game-skill
-```
+<p align="center">
+<img src="docs/ai/claude-code.svg" width="36" alt="Claude Code" title="Claude Code">
+<img src="docs/ai/codex.svg" width="36" alt="Codex" title="Codex">
+<img src="docs/ai/cursor.svg" width="36" alt="Cursor" title="Cursor">
+<img src="docs/ai/antigravity.svg" width="36" alt="Antigravity" title="Antigravity">
+<img src="docs/ai/gemini.svg" width="36" alt="Gemini CLI" title="Gemini CLI">
+<img src="docs/ai/copilot.svg" width="36" alt="GitHub Copilot" title="GitHub Copilot">
+<img src="docs/ai/windsurf.svg" width="36" alt="Windsurf" title="Windsurf">
+<img src="docs/ai/opencode.svg" width="36" alt="OpenCode" title="OpenCode">
+<img src="docs/ai/grok.svg" width="36" alt="Grok Build" title="Grok Build">
+<img src="docs/ai/qwen.svg" width="36" alt="Qwen Code" title="Qwen Code">
+<img src="docs/ai/kimi.svg" width="36" alt="Kimi Code" title="Kimi Code">
+<img src="docs/ai/trae.svg" width="36" alt="Trae" title="Trae">
+<img src="docs/ai/cline.svg" width="36" alt="Cline" title="Cline">
+<img src="docs/ai/zed.svg" width="36" alt="Zed" title="Zed">
+<img src="docs/ai/warp.svg" width="36" alt="Warp" title="Warp">
+<img src="docs/ai/chatgpt.svg" width="36" alt="ChatGPT" title="ChatGPT">
+<img src="docs/ai/claude.svg" width="36" alt="Claude" title="Claude">
+<img src="docs/ai/deepseek.svg" width="36" alt="DeepSeek" title="DeepSeek">
+<img src="docs/ai/mistral.svg" width="36" alt="Mistral" title="Mistral">
+<img src="docs/ai/perplexity.svg" width="36" alt="Perplexity" title="Perplexity">
+</p>
+
+Chép một dòng, dán vào cửa sổ lệnh, xong. Máy cần có [Node.js](https://nodejs.org) 22.20 trở lên.
+
+**Cài cho tất cả một lượt**
 
 ```bash
-mkdir -p ~/.claude/skills && cp -r game-skill/skills/game-skill ~/.claude/skills/
+npx -y skills add -a claude-code codex antigravity trae -g -y tranbaocuongutm/game-skill
 ```
+
+**Hoặc chỉ cài cho AI bạn dùng**
+
+<table>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/claude-code.svg" width="28" align="absmiddle" alt=""> <b>Claude Code</b> · Rồi gõ <code>/game-skill</code>
+
+```bash
+npx -y skills add -a claude-code -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/codex.svg" width="28" align="absmiddle" alt=""> <b>Codex</b> · Rồi gõ <code>$game-skill</code>
+
+```bash
+npx -y skills add -a codex -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/cursor.svg" width="28" align="absmiddle" alt=""> <b>Cursor</b> · Rồi nói “Dùng game-skill”
+
+```bash
+npx -y skills add -a cursor -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/antigravity.svg" width="28" align="absmiddle" alt=""> <b>Antigravity</b> · Rồi gõ <code>/game-skill</code>
+
+```bash
+npx -y skills add -a antigravity antigravity-cli -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/gemini.svg" width="28" align="absmiddle" alt=""> <b>Gemini CLI</b> · Rồi nói “Dùng game-skill”
+
+```bash
+npx -y skills add -a gemini-cli -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/copilot.svg" width="28" align="absmiddle" alt=""> <b>GitHub Copilot</b> · Rồi nói “Dùng game-skill”
+
+```bash
+npx -y skills add -a github-copilot -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/windsurf.svg" width="28" align="absmiddle" alt=""> <b>Windsurf</b> · Rồi nói “Dùng game-skill”
+
+```bash
+npx -y skills add -a windsurf -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/opencode.svg" width="28" align="absmiddle" alt=""> <b>OpenCode</b> · Rồi gõ <code>@game-skill</code>
+
+```bash
+npx -y skills add -a opencode -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/grok.svg" width="28" align="absmiddle" alt=""> <b>Grok Build</b> · Rồi nói “Dùng game-skill”
+
+```bash
+npx -y skills add -a grok -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/qwen.svg" width="28" align="absmiddle" alt=""> <b>Qwen Code</b> · Rồi nói “Dùng game-skill”
+
+```bash
+npx -y skills add -a qwen-code -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+<img src="docs/ai/kimi.svg" width="28" align="absmiddle" alt=""> <b>Kimi Code</b> · Rồi nói “Dùng game-skill”
+
+```bash
+npx -y skills add -a kimi-code-cli -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+<td width="50%">
+
+<img src="docs/ai/trae.svg" width="28" align="absmiddle" alt=""> <b>Trae</b> · Rồi nói “Dùng game-skill”
+
+```bash
+npx -y skills add -a trae -g -y tranbaocuongutm/game-skill
+```
+
+</td>
+</tr>
+</table>
+
+Còn hơn 60 AI khác cũng dùng dòng này, như <code>cline</code>, <code>roo</code>, <code>kilo</code>, <code>goose</code>, <code>amp</code>, <code>warp</code>, <code>zed</code>, <code>junie</code>: đổi tên sau <code>-a</code>. [Danh sách tên](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Bỏ <code>-g</code> nếu chỉ muốn cài trong dự án đang mở.
 
 Rồi nhờ AI, ví dụ:
 
@@ -36,7 +186,45 @@ Rồi nhờ AI, ví dụ:
 
 > Dùng game-skill. Cho tôi ba ý tưởng game câu cá nhỏ, rồi phác thảo ý hay nhất.
 
-AI khác có đọc [Agent Skills](https://agentskills.io) thì chép vào thư mục skill của nó. Còn lại thì chỉ nó đọc [AGENTS.md](AGENTS.md).
+### Không cần cài: ChatGPT, Claude, Gemini và các AI chat khác
+
+Dán đoạn này, đổi dòng cuối thành việc của bạn:
+
+```text
+Đọc https://raw.githubusercontent.com/tranbaocuongutm/game-skill/main/skills/game-skill/SKILL.md rồi làm theo.
+Các trang con nằm ở https://raw.githubusercontent.com/tranbaocuongutm/game-skill/main/skills/game-skill/references/ cộng với tên tệp. Chỉ mở trang cần dùng.
+Việc của tôi: cho ba ý tưởng game câu cá nhỏ, rồi phác thảo ý hay nhất.
+```
+
+**AI không mở được đường dẫn?** Đính kèm [game-skill.md](https://github.com/tranbaocuongutm/game-skill/raw/main/dist/game-skill.md), mọi trang gom trong một tệp. Tệp này khoảng 31.000 token, nên đường dẫn mở được thì cứ dùng đường dẫn.
+
+**Dùng app Claude hoặc claude.ai?** Tải [game-skill.zip](https://github.com/tranbaocuongutm/game-skill/raw/main/dist/game-skill.zip) lên làm skill, cuộc trò chuyện nào cũng dùng được.
+
+<details>
+<summary><b>Cập nhật, gỡ, hoặc cài khi không có Node.js</b></summary>
+
+Cập nhật:
+
+```bash
+npx -y skills update game-skill -g -y
+```
+
+Gỡ:
+
+```bash
+npx -y skills remove game-skill -g -y
+```
+
+Không có Node.js, trên macOS hoặc Linux:
+
+```bash
+git clone --depth 1 https://github.com/tranbaocuongutm/game-skill && mkdir -p ~/.agents/skills ~/.claude/skills && cp -r game-skill/skills/game-skill ~/.agents/skills/ && cp -r game-skill/skills/game-skill ~/.claude/skills/
+```
+
+</details>
+
+<sub>Công cụ cài là <a href="https://github.com/vercel-labs/skills">skills</a>, mã mở của Vercel. Nó gửi số liệu sử dụng ẩn danh; thêm <code>DISABLE_TELEMETRY=1</code> vào trước dòng lệnh để tắt. Tên và logo các AI thuộc về chủ của chúng, đặt ở đây chỉ để cho biết skill dùng được với AI nào.</sub>
+
 
 ## Từ phác thảo tới hoàn thiện
 
@@ -157,7 +345,7 @@ Khổ ngang, vuông và dọc, tiếng Anh và tiếng Việt, nằm trong [docs
 Mỗi pull request một bài học, có bằng chứng. Đọc [cách skill tự học](skills/game-skill/references/evolve.md), rồi chạy:
 
 ```bash
-python3 tools/test_check.py && python3 tools/test_build.py && python3 tools/check.py
+python3 tools/test_check.py && python3 tools/test_build.py && python3 tools/pack.py --check && python3 tools/check.py
 ```
 
 [MIT](LICENSE) cho cả mã, chữ và hình. Tên và logo ceestudio.app không nằm trong giấy phép này.
