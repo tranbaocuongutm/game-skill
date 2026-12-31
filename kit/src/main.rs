@@ -7,6 +7,7 @@ game-kit actions <out dir> [scale]     bake one character: 10 actions from 5 sid
 game-kit pack  <png dir> <out dir>       trim and pack PNG files (anchor: bottom centre)
 game-kit sheet <png dir> <out.png>       every PNG on one page
 game-kit diff  <a.png> <b.png> [max %] [map.png]   exit 1 when more pixels changed than allowed (0.5)
+game-kit style <in.png> <out dir> [scale] [name]   a flat drawing in 18 looks, or in one
 game-kit look  <in.png> <out.png>     the same picture in colour, grey, black and tiny: the four eye tests
 game-kit audit <file.png>...             contrast, palette and coverage as numbers
 game-kit mem   <dir> [limit MB]          GPU memory of every PNG below a folder; exit 1 above the limit";
@@ -80,6 +81,16 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
         ["mem", dir] => mem(dir, None),
         ["mem", dir, limit] => mem(dir, Some(limit.parse()?)),
+        ["style", src, out, ref rest @ ..] => {
+            let (flat, u) = (Pixmap::load_png(src)?, rest.first().map_or(Ok(1.), |v| v.parse::<f32>())?);
+            let names: Vec<&str> = match rest.get(1) { Some(n) => vec![n], None => game_kit::style::ALL.to_vec() };
+            std::fs::create_dir_all(out)?;
+            for n in names {
+                let pic = game_kit::style::apply(n, &flat, u).ok_or_else(|| format!("no look called {n}; there are: {}", game_kit::style::ALL.join(", ")))?;
+                pic.save_png(format!("{out}/{n}.png"))?;
+            }
+            Ok(())
+        }
         ["look", src, out] => Ok(measure::look(&Pixmap::load_png(src)?).save_png(out)?),
         ["audit", ref files @ ..] if !files.is_empty() => {
             for f in files {

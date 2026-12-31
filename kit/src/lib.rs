@@ -1,6 +1,9 @@
 pub mod atlas;
 pub mod demo;
+pub mod fx;
 pub mod measure;
 pub mod pen;
+pub mod px;
 pub mod rig;
 pub mod scene;
+pub mod style;

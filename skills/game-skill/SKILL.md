@@ -1,6 +1,6 @@
 ---
 name: game-skill
-description: A complete game studio for AI agents, using Godot 4.8 and Rust. Covers design thinking, strategy and scope, concept, sketch, 2D and 3D drawing, sprites, backgrounds, action poses, animation, levels, balance, story, controls, AI characters, architecture, memory, fast 2D/3D rendering, UI, audio, multiplayer, accessibility, review, testing, exporting many versions, launch and live updates. Use when planning, designing, drawing, building, optimising, exporting, reviewing or releasing a game, or when a game is dull, looks flat, stutters, leaks memory or loads slowly.
+description: A complete game studio for AI agents, using Godot 4.8 and Rust. Covers design thinking, strategy and scope, concept, sketch, 2D and 3D drawing, sprites, backgrounds, action poses, skill effects, animation, levels, balance, story, controls, AI characters, architecture, memory, fast 2D/3D rendering, UI, audio, multiplayer, accessibility, review, testing, exporting many versions, launch and live updates. Use when planning, designing, drawing, building, optimising, exporting, reviewing or releasing a game, or when a game is dull, looks flat, stutters, leaks memory or loads slowly.
 license: MIT
 ---
 
@@ -15,7 +15,7 @@ A studio in small pages. Find your row, open **only** that page (each under 1,80
 | **Direct** | [think](references/think.md): why a game works or is dull · [strategy](references/strategy.md): which game, how big, gates, when to stop · [idea](references/idea.md): one sentence, one loop, one risk · [studio](references/studio.md): roles, notes, several agents at once |
 | **Design** | [levels](references/levels.md): teaching, pacing, generation · [balance](references/balance.md): economy, curves, simulation · [story](references/story.md): world, dialogue · [feel](references/feel.md): controls, forgiveness |
 | **Build** | [code](references/code.md): layers, state, saves · [memory](references/memory.md): budgets, lifetimes, leaks · [actors](references/actors.md): AI characters, crowds · [network](references/network.md): multiplayer, servers |
-| **Art** | [sketch](references/sketch.md): grey box, look · [draw](references/draw.md): art by code · [draw2d](references/draw2d.md): form, light, materials · [sprites](references/sprites.md): characters, sides, states · [scenes](references/scenes.md): backgrounds, mood · [draw3d](references/draw3d.md): 3D by code · [models3d](references/models3d.md): 3D assets · [action](references/action.md): key poses · [animate](references/animate.md): timing, weight · [assets](references/assets.md): names, atlases · [render](references/render.md): fast, then beautiful · [motion](references/motion.md): nothing pops |
+| **Art** | [styles](references/styles.md): 18 game looks · [sketch](references/sketch.md): grey box, look · [draw](references/draw.md): art by code · [draw2d](references/draw2d.md): form, light, materials · [sprites](references/sprites.md): characters, sides, states · [scenes](references/scenes.md): backgrounds, mood · [draw3d](references/draw3d.md): 3D by code · [models3d](references/models3d.md): 3D assets · [action](references/action.md): key poses · [effects](references/effects.md): attacks, skills, dialogue boxes · [animate](references/animate.md): timing, weight · [assets](references/assets.md): names, atlases · [render](references/render.md): fast, then beautiful · [motion](references/motion.md): nothing pops |
 | **Interface** | [ui-audio](references/ui-audio.md): screens, sound · [access](references/access.md): everyone, every language |
 | **Ship** | [review](references/review.md): score the picture · [verify](references/verify.md): prove it runs · [builds](references/builds.md): many versions, one command · [launch](references/launch.md): page, rollout · [live](references/live.md): after release |
 | **Learn** | [evolve](references/evolve.md): improve this skill |
@@ -42,9 +42,9 @@ A studio in small pages. Find your row, open **only** that page (each under 1,80
 
 - Run numbers before eyes: `game-kit audit`, `game-kit diff`. Open an image only when a number is odd or taste is the question.
 - Review many assets as **one** contact sheet, not one image each. 960x540 is enough for composition.
-- Search logs for `ERROR|WARN`; do not read them whole. Read the part of a file you need.
+- Search logs for `ERROR|WARN`; read only the part of a file you need.
 - Keep tunable values in one data file, so a balance change is one line and not a code read.
-- Write a decision once, in the project's own notes, so that it is not worked out again.
+- Write each decision once, in the project's notes.
 
 ## Tools in this repo
 
@@ -53,7 +53,8 @@ A studio in small pages. Find your row, open **only** that page (each under 1,80
 | Command | Does |
 |---|---|
 | `demo <out>` | draws the sample art, atlas and contact sheet |
-| `actions <out> [scale]` | one character: 10 actions from 5 sides |
+| `actions <out> [scale]` | one character: 13 actions from 5 sides |
+| `style <in.png> <out>` | one drawing in 18 surfaces |
 | `pack <png dir> <out>` | trims and packs PNG files |
 | `sheet <png dir> <out.png>` | every PNG on one page |
 | `audit <png>...` | contrast, palette, coverage as numbers |
@@ -61,6 +62,6 @@ A studio in small pages. Find your row, open **only** that page (each under 1,80
 | `diff <a> <b> [max %] [map.png]` | exit 1 when the picture changed too much |
 | `mem <dir> [limit MB]` | texture memory of a folder; exit 1 above the limit |
 
-`tools/build.py` exports every version of a game. `examples/godot-one-draw/` draws one scene five ways with the cost of each. `examples/godot-3d-scene/` builds and lights a 3D place in code. `examples/godot-builds/` has quality tiers, a demo edition and a leak test to copy.
+`tools/build.py` exports every version of a game. `examples/godot-one-draw/` draws one scene five ways with the cost of each. `examples/godot-3d-scene/` builds 3D places in code, in seven styles. `examples/godot-builds/` has quality tiers, a demo edition and a leak test to copy.
 
 If only this skill folder was installed, the tools are at https://github.com/tranbaocuongutm/game-skill

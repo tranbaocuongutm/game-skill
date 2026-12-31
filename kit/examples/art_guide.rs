@@ -228,12 +228,13 @@ fn actions() -> Pen {
 
 fn cast(t: f32) -> Pen {
     // 3.6 s loop: every action repeats a whole number of times
-    let (secs, w, h) = (3.6, 900., 330.);
+    let (secs, w, h) = (3.6, 900., 484.);
     let mut p = page(w, h, PAPER);
     p.rect(-9., 158., w + 18., 6., 0xe0d6c2);
     p.rect(-9., 312., w + 18., 6., 0xe0d6c2);
+    p.rect(-9., 466., w + 18., 6., 0xe0d6c2);
     for (i, act) in Act::ALL.into_iter().filter(|a| *a != Act::Idle).enumerate() {
-        let (x, y) = if i < 4 { (112. + i as f32 * 225., 158.) } else { (90. + (i - 4) as f32 * 180., 312.) };
+        let (x, y) = (112. + (i % 4) as f32 * 225., 158. + (i / 4) as f32 * 154.);
         let each = if act.loops() { act.seconds() } else { act.seconds() + 0.25 };
         let n = (secs / each).round();
         let u = (t * n).fract();

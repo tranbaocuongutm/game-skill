@@ -151,3 +151,39 @@ fn both_hands_stay_on_the_broom() {
         assert!((d - 16.).abs() < 1.5, "hands {d} apart at frame {i}");
     }
 }
+
+#[test]
+fn every_look_is_steady_and_differs_from_the_others() {
+    use game_kit::{pen::Pen, style};
+    let mut p = Pen::new("s", 96., 64., 1.);
+    (p.line, p.shadow, p.rough) = (0., false, 0.);
+    p.rect(-2., -2., 100., 70., 0x7cc6cf);
+    p.blob(40., 34., 20., 18., 0xe2502f);
+    let all: Vec<_> = style::ALL.iter().map(|n| style::apply(n, &p.pm, 1.).unwrap()).collect();
+    for (i, a) in all.iter().enumerate() {
+        assert_eq!(a.data(), style::apply(style::ALL[i], &p.pm, 1.).unwrap().data(), "{}", style::ALL[i]);
+        assert!(a.pixels().iter().all(|c| c.alpha() == 255), "{} leaves holes", style::ALL[i]);
+        for (j, b) in all.iter().enumerate().skip(i + 1) { assert_ne!(a.data(), b.data(), "{} = {}", style::ALL[i], style::ALL[j]); }
+    }
+    assert!(style::apply("none", &p.pm, 1.).is_none());
+}
+
+/// Same time, same picture; each attack looks different; none is left on screen at the end.
+#[test]
+fn every_effect_is_steady_distinct_and_leaves() {
+    let shot = |name: &str, t: f32| {
+        let mut p = game_kit::pen::Pen::new("fx", 240., 150., 1.);
+        game_kit::fx::draw(&mut p, name, (60., 80.), (170., 88.), 130., t);
+        p.pm.data().to_vec()
+    };
+    let ink = |d: &[u8]| d.chunks(4).filter(|c| c[3] > 40).count();
+    let mut seen = std::collections::HashSet::new();
+    for name in game_kit::fx::ALL {
+        let mid = shot(name, 0.4);
+        assert_eq!(mid, shot(name, 0.4), "{name} is not steady");
+        assert!(ink(&mid) > 60, "{name} shows nothing in the middle");
+        assert!(ink(&shot(name, 0.995)) < 350, "{name} would pop out: {}", ink(&shot(name, 0.995)));
+        assert_eq!(ink(&shot(name, 1.)), 0, "{name} stays");
+        assert!(seen.insert(mid), "{name} looks like another");
+    }
+}

@@ -4,19 +4,19 @@ from html import escape
 from pathlib import Path
 
 COLORS = ["#4a3aa7", "#2a78d6", "#1b7f79", "#b4561c", "#a33a6b", "#3f7d2a"]
-EN = ("One studio, thirty-six pages", "Every idea passes these desks. An agent opens only the page it needs.", "what was learned goes back to the start", [
+EN = ("One studio, thirty-eight pages", "Every idea passes these desks. An agent opens only the page it needs.", "what was learned goes back to the start", [
     ("Direct", "which game, and why", "think, strategy, idea, studio"),
     ("Design", "what the player does", "levels, balance, story, feel"),
     ("Build", "how it works", "code, memory, actors, network"),
-    ("Art", "how it looks", "sketch, draw, draw2d, sprites, scenes, draw3d, models3d, action, animate, motion, assets, render"),
+    ("Art", "how it looks", "styles, sketch, draw, draw2d, sprites, scenes, draw3d, models3d, action, effects, animate, motion, assets, render"),
     ("Interface", "how it speaks", "ui-audio, access"),
     ("Ship", "how it reaches people", "review, verify, builds, launch, live"),
 ])
-VI = ("Một studio, ba mươi sáu trang", "Ý tưởng nào cũng đi qua các bàn này. AI chỉ mở đúng trang nó cần.", "điều học được quay lại từ đầu", [
+VI = ("Một studio, ba mươi tám trang", "Ý tưởng nào cũng đi qua các bàn này. AI chỉ mở đúng trang nó cần.", "điều học được quay lại từ đầu", [
     ("Chỉ đạo", "làm game nào, vì sao", "tư duy, chiến lược, ý tưởng, studio"),
     ("Thiết kế", "người chơi làm gì", "màn chơi, cân bằng, cốt truyện, điều khiển"),
     ("Kỹ thuật", "chạy thế nào", "kiến trúc, bộ nhớ, nhân vật AI, nhiều người"),
-    ("Mỹ thuật", "trông ra sao", "phác thảo, vẽ bằng mã, vẽ 2D, sprite, bối cảnh, vẽ 3D, mô hình 3D, hành động, diễn hoạt, chuyển động, phân loại, render"),
+    ("Mỹ thuật", "trông ra sao", "phong cách, phác thảo, vẽ bằng mã, vẽ 2D, sprite, bối cảnh, vẽ 3D, mô hình 3D, hành động, hiệu ứng, diễn hoạt, chuyển động, phân loại, render"),
     ("Giao diện", "nói với ai", "màn hình và tiếng, mọi người"),
     ("Phát hành", "tới tay ai", "đánh giá, hậu kiểm, phiên bản, ra mắt, vận hành"),
 ])

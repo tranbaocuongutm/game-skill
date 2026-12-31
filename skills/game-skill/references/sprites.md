@@ -36,7 +36,7 @@ Write the list first: each state the rules know has its own picture, and each ne
 | One wobble seed for all frames of a character | otherwise lines boil |
 | Loop: do not store the first frame twice | otherwise it stutters |
 
-One character, 10 actions, 5 sides: 540 frames in one 2048 x 1496 sheet, 16 MB with mipmaps. For many costumes do not bake each: bake parts, or draw layers (body, clothes, hair) with the same frames.
+One character, 13 actions, 5 sides: 700 frames in one 2048 x 2000 sheet, 22 MB with mipmaps. For many costumes do not bake each: bake parts, or draw layers (body, clothes, hair) with the same frames.
 
 ```bash
 cd kit && cargo run --release -- actions /tmp/hero

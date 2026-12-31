@@ -16,6 +16,7 @@ A person signs contracts, accepts terms and enters payment data. Agents prepare.
 People decide in about 5 seconds: icon, first picture, first line.
 
 - **Icon**: one shape, readable at 48 px, tested beside its competitors.
+- **Cover**: one scene, one title of 2 to 6 words, title readable at 200 px wide. Wide, square and tall are three layouts, not one crop. `tools/covers.py` lays them out from game pictures, per language.
 - **Pictures**: real play. The first one shows the promise, each next one a new reason. A short caption, the same look.
 - **Trailer**: play in the first 3 seconds, no logos first. 30 to 60 s. Works without sound.
 - **Text**: the promise, three things you *do*, then details. Use the words players search for.

@@ -1,6 +1,6 @@
 # Draw actions
 
-Goal: one frozen frame says what is happening. Timing and flow: [animate](animate.md).
+Goal: one frozen frame says what is happening. Timing and flow: [animate](animate.md). What flies off the blade: [effects](effects.md).
 
 ![Key poses of run, jump, chop and throw. The telling pose is lit, with its line of action](https://raw.githubusercontent.com/tranbaocuongutm/game-skill/main/docs/actions.png)
 
@@ -32,6 +32,8 @@ Then back to ready. Tests for each: reads alone, differs clearly from its neighb
 | Run | leans, both feet off the ground once per step, elbows at 90°, back foot kicks up |
 | Jump | crouch, stretched take-off, tucked top, legs reach down, crouch on landing |
 | Chop, strike | weight back and tool behind the head, hips lead, then arms, then tool. Weight ends on the front foot |
+| Punch | guard up, shoulder goes back, hips turn, fist arrives with a straight arm, other hand stays at the chin |
+| Cast | sinks, both hands gather at the hip, then push out from the back foot and hold |
 | Throw | step, chest turned away, elbow before hand, release **in front of** the face, body falls into the step |
 | Lift | looks at it, bends the **knees**, hands close, strains, then leans back against the load |
 | Carry | leans back, short steps, no arm swing |

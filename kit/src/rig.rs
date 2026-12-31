@@ -21,7 +21,7 @@ const TORSO: f32 = 27.;
 const HEAD: f32 = 15.5;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Item { None, Axe, Ball, Crate, Broom }
+pub enum Item { None, Axe, Ball, Crate, Broom, Sword }
 
 /// Everything a pose needs. Elbows and knees are solved, so they are not here.
 #[derive(Clone, Copy, Debug)]
@@ -89,10 +89,10 @@ pub fn sample(keys: &[(f32, Pose, Ease)], t: f32) -> Pose {
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Act { Idle, Walk, Run, Jump, Chop, Throw, Lift, Carry, Hurt, Sweep }
+pub enum Act { Idle, Walk, Run, Jump, Chop, Throw, Lift, Carry, Hurt, Sweep, Slash, Punch, Cast }
 
 impl Act {
-    pub const ALL: [Act; 10] = [Act::Idle, Act::Walk, Act::Run, Act::Jump, Act::Chop, Act::Throw, Act::Lift, Act::Carry, Act::Hurt, Act::Sweep];
+    pub const ALL: [Act; 13] = [Act::Idle, Act::Walk, Act::Run, Act::Jump, Act::Chop, Act::Throw, Act::Lift, Act::Carry, Act::Hurt, Act::Sweep, Act::Slash, Act::Punch, Act::Cast];
 
     /// Name, seconds for one cycle, frames to bake, does it loop, and the distance travelled in one cycle.
     /// Move the character by exactly that distance and the feet do not slide.
@@ -108,6 +108,9 @@ impl Act {
             Act::Carry => ("carry", 1., 12, true, 48.),
             Act::Hurt => ("hurt", 0.7, 8, false, 0.),
             Act::Sweep => ("sweep", 1.4, 12, true, 0.),
+            Act::Slash => ("slash", 0.7, 12, false, 0.),
+            Act::Punch => ("punch", 0.5, 8, false, 0.),
+            Act::Cast => ("cast", 1.2, 12, false, 0.),
         }
     }
     pub fn name(self) -> &'static str { self.row().0 }
@@ -123,6 +126,7 @@ impl Act {
             Act::Lift if t > 0.36 => Item::Crate, // hands close first
             Act::Carry => Item::Crate,
             Act::Sweep => Item::Broom,
+            Act::Slash => Item::Sword,
             _ => Item::None,
         }
     }
@@ -189,6 +193,26 @@ impl Act {
                 let far = Pose { hip: [7., 34.], lean: 0.56, twist: -0.35, nod: 0., tip: [60., 3., 16.], hands: [[17., -12., 13.], STAND.hands[1]], ..back };
                 let over = Pose { hip: [0., 37.5], lean: 0.2, twist: 0.1, tip: [14., 22., 26.], hands: [[13., -6., 14.], STAND.hands[1]], ..back };
                 vec![(0., back, Smooth), (0.08, back, In), (0.26, brush, Out), (0.44, far, Smooth), (0.5, far, In), (0.74, over, Out), (1., back, Smooth)]
+            }
+            Act::Slash => {
+                let ready = Pose { feet: wide(-10., 11.), hip: [-1., 36.], lean: 0.1, twist: -0.2, hands: [[12., -15., -5.], [15., -13., 3.]], tool: 0.75, ..s };
+                let wind = Pose { hip: [-8., 35.], lean: -0.22, twist: 0.75, nod: 0.1, hands: [[17., -7., -6.], [-15., 13., 9.]], tool: 2.5, ..ready };
+                let cut = Pose { feet: wide(-14., 21.), hip: [9., 30.], lean: 0.5, twist: -0.4, nod: -0.25, hands: [[-10., -14., -10.], [23., -3., 2.]], tool: -0.12, squash: 1.03, ..ready };
+                let end = Pose { hip: [11., 28.], lean: 0.62, twist: -0.85, hands: [[-15., -11., -10.], [4., -25., -8.]], tool: -1.0, ..cut };
+                vec![(0., ready, Smooth), (0.32, wind, Smooth), (0.42, wind, In), (0.5, cut, Out), (0.6, end, Smooth), (0.74, end, Smooth), (1., ready, Smooth)]
+            }
+            Act::Punch => {
+                let guard = Pose { feet: wide(-9., 10.), hip: [-1., 36.], lean: 0.12, twist: -0.25, hands: [[15., -4., -4.], [11., -6., 4.]], ..s };
+                let load = Pose { hip: [-6., 34.], lean: -0.05, twist: 0.6, hands: [[17., -2., -4.], [-7., -11., 6.]], ..guard };
+                let hit = Pose { feet: wide(-14., 17.), hip: [8., 32.], lean: 0.4, twist: -0.7, nod: -0.2, hands: [[4., -9., -8.], [29., 1., 0.]], squash: 1.03, ..guard };
+                vec![(0., guard, Smooth), (0.3, load, In), (0.42, hit, Hold), (0.6, hit, Smooth), (1., guard, Smooth)]
+            }
+            Act::Cast => {
+                // gathers at the hip with both hands, then pushes it out from the back foot
+                let gather = Pose { feet: wide(-12., 10.), hip: [-7., 31.], lean: -0.08, twist: 0.6, nod: 0.1, hands: [[4., -18., 4.], [-3., -19., 0.]], ..s };
+                let full = Pose { hip: [-9., 29.], lean: -0.14, squash: 0.97, ..gather };
+                let push = Pose { feet: wide(-17., 16.), hip: [7., 31.], lean: 0.34, twist: 0., nod: -0.2, hands: [[27., 1., 3.], [27., -3., -3.]], squash: 1.03, ..s };
+                vec![(0., s, Smooth), (0.2, gather, Smooth), (0.5, full, In), (0.58, push, Out), (0.82, Pose { hip: [6., 31.], ..push }, Smooth), (1., s, Smooth)]
             }
             _ => vec![(0., self.pose(0.), Hold)],
         }
@@ -286,7 +310,7 @@ pub fn draw(p: &mut Pen, x: f32, y: f32, act: Act, t: f32, yaw: f32, look: &Look
     }
     let item = act.item(t);
     let mid = mul(add(j.arms[0][2], j.arms[1][2]), 0.5);
-    let grip = if item == Item::Ball { j.arms[1][2] } else { mid };
+    let grip = if matches!(item, Item::Ball | Item::Sword) { j.arms[1][2] } else { mid };
     if item != Item::None { parts.push((depth(grip) + if item == Item::Crate { -0.5 } else { -0.2 }, 4, 0)); }
     parts.push((depth([-9., 0., 0.]), 5, 0));
     parts.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
@@ -338,6 +362,14 @@ pub fn draw(p: &mut Pen, x: f32, y: f32, act: Act, t: f32, yaw: f32, look: &Look
                     let e = [d[1], -d[0], 0.]; // the edge looks where the swing goes
                     let f = |along: f32, out: f32| at(add(add(grip, mul(d, along)), mul(e, out)));
                     p.shape(&[f(22., 1.), f(18., 13.), f(26., 15.5), f(33., 13.), f(30., 1.), f(30., -4.), f(22., -4.)], false, 0xc3cad6);
+                }
+                Item::Sword => {
+                    let d = [pose.tool.cos(), pose.tool.sin(), 0.];
+                    let e = [-d[1], d[0], 0.];
+                    let f = |along: f32, out: f32| at(add(add(grip, mul(d, along)), mul(e, out)));
+                    p.shape(&[f(5., -3.), f(38., -3.4), f(47., 0.), f(38., 3.4), f(5., 3.)], false, 0xdfe6f0);
+                    p.limb(&[f(-7., 0.), f(4., 0.)], 4., 0x6a4433);
+                    p.limb(&[f(5., -7.), f(5., 7.)], 3.6, 0xe2a83a);
                 }
                 Item::Broom => {
                     // from the upper hand through the lower one down to the floor

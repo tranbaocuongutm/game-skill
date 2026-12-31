@@ -6,6 +6,8 @@ var _v := PackedVector3Array()
 var _n := PackedVector3Array()
 var _c := PackedColorArray()
 var at := Transform3D.IDENTITY  ## where the next part goes
+var rough := 1.0  ## how much the tone differs from face to face; 0 = perfectly even
+var smooth := false  ## round forms: faces that nearly agree share a normal
 var _rng := RandomNumberGenerator.new()
 
 
@@ -27,7 +29,7 @@ func tri(a: Vector3, b: Vector3, c: Vector3, color: Color) -> void:
 		return
 	n = n.normalized()
 	# a little difference from face to face: flat areas look alive
-	var k := color.lightened(maxf(0.0, wobble(0.05))).darkened(maxf(0.0, wobble(0.05)))
+	var k := color.lightened(maxf(0.0, wobble(0.05) * rough)).darkened(maxf(0.0, wobble(0.05) * rough))
 	for p: Vector3 in [a, b, c]:
 		_v.append(p)
 		_n.append(n)
@@ -88,13 +90,41 @@ func ball(radius: Vector3, color: Color, rough := 0.08, rings := 5, sides := 8) 
 
 
 func mesh() -> ArrayMesh:
+	var custom := PackedFloat32Array()
+	var normals := _n
+	if smooth:
+		var near := {}
+		for i in _v.size():
+			var k := Vector3i((_v[i] * 500.0).round())
+			if not near.has(k):
+				near[k] = PackedInt32Array()
+			near[k].append(i)
+		normals = _n.duplicate()
+		custom.resize(_v.size() * 4)
+		for k: Vector3i in near:
+			for i: int in near[k]:
+				var soft := Vector3.ZERO
+				var whole := Vector3.ZERO
+				for j: int in near[k]:
+					whole += _n[j]
+					if _n[i].dot(_n[j]) > 0.6:
+						soft += _n[j]
+				normals[i] = soft.normalized()
+				whole = whole.normalized()
+				# CUSTOM0: one normal for the whole corner, for outlines that must not tear
+				for c in 3:
+					custom[i * 4 + c] = whole[c]
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)
 	a[Mesh.ARRAY_VERTEX] = _v
-	a[Mesh.ARRAY_NORMAL] = _n
+	a[Mesh.ARRAY_NORMAL] = normals
 	a[Mesh.ARRAY_COLOR] = _c
 	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	var flags := 0
+	if smooth:
+		a[Mesh.ARRAY_CUSTOM0] = custom
+		flags = Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, flags)
 	return m
 
 
