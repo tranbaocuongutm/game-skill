@@ -1,6 +1,6 @@
 # 3 Draw
 
-Goal: finished art that can be rebuilt by one command.
+Goal: finished art that can be rebuilt by one command. How to make it good: [draw2d](draw2d.md), [sprites](sprites.md), [scenes](scenes.md), [draw3d](draw3d.md).
 
 ## Draw in code when you can
 

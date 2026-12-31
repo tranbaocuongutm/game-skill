@@ -1,11 +1,13 @@
-use game_kit::{atlas::{self, Sprite}, demo, measure};
+use game_kit::{atlas::{self, Sprite}, demo, measure, rig};
 use std::{error::Error, fs, path::Path};
 use tiny_skia::Pixmap;
 
 const HELP: &str = "game-kit demo  <out dir> [scale]     draw the sample art, atlas and contact sheet
+game-kit actions <out dir> [scale]     bake one character: 10 actions from 5 sides
 game-kit pack  <png dir> <out dir>       trim and pack PNG files (anchor: bottom centre)
 game-kit sheet <png dir> <out.png>       every PNG on one page
 game-kit diff  <a.png> <b.png> [max %] [map.png]   exit 1 when more pixels changed than allowed (0.5)
+game-kit look  <in.png> <out.png>     the same picture in colour, grey, black and tiny: the four eye tests
 game-kit audit <file.png>...             contrast, palette and coverage as numbers
 game-kit mem   <dir> [limit MB]          GPU memory of every PNG below a folder; exit 1 above the limit";
 
@@ -65,6 +67,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     match args[..] {
         ["demo", out] => save(demo::all(2.), out),
         ["demo", out, scale] => save(demo::all(scale.parse()?), out),
+        ["actions", out, ref rest @ ..] => save(rig::bake(&rig::Act::ALL, &rig::VIEWS, rest.first().map_or(Ok(1.), |s| s.parse())?, &rig::LOOK), out),
         ["pack", dir, out] => save(load(dir)?, out),
         ["sheet", dir, out] => Ok(atlas::contact(&load(dir)?, 160).save_png(out)?),
         ["diff", a, b, ref rest @ ..] => {
@@ -77,6 +80,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
         ["mem", dir] => mem(dir, None),
         ["mem", dir, limit] => mem(dir, Some(limit.parse()?)),
+        ["look", src, out] => Ok(measure::look(&Pixmap::load_png(src)?).save_png(out)?),
         ["audit", ref files @ ..] if !files.is_empty() => {
             for f in files {
                 let a = measure::audit(&Pixmap::load_png(f)?);

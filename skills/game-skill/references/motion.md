@@ -20,6 +20,8 @@ To find gaps, search the code for every `push`, `spawn`, `remove`, `queue_free`,
 
 ## Poses, not frames
 
+How to draw them: [action](action.md). How to time them: [animate](animate.md).
+
 Store a few key poses as data: time 0 to 1, hand and foot targets, lean, hip height. Solve elbows and knees with two-bone IK and ease between poses. One file of poses serves every outfit and body.
 
 - Walk and run follow **distance travelled**, not time. Feet then never slide.

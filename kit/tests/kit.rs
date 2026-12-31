@@ -70,7 +70,7 @@ fn audit_flags_a_flat_image_and_passes_the_demo() {
 
 #[test]
 fn audit_ignores_soft_edges_but_not_a_real_rainbow() {
-    let scene = Pixmap::load_png("../docs/scene.png").unwrap();
+    let scene = Pixmap::load_png("tests/scene.png").unwrap();
     assert_eq!(measure::audit(&scene).smells(), Vec::<&str>::new());
     let mut p = Pixmap::new(64, 4).unwrap();
     for (i, c) in p.data_mut().chunks_exact_mut(4).enumerate() {
@@ -89,4 +89,65 @@ fn texture_memory_counts_mipmaps_and_blocks() {
     let png = solid("a", 7, 3, 9).pm.encode_png().unwrap();
     assert_eq!(measure::png_size(&png), Some((7, 3)));
     assert_eq!(measure::png_size(b"no"), None);
+}
+
+#[test]
+fn feet_do_not_slide() {
+    use game_kit::rig::Act;
+    for act in [Act::Walk, Act::Run, Act::Carry] {
+        for foot in 0..2 {
+            let mut down = 0;
+            for i in 0..200 {
+                let (t, dt) = (i as f32 / 200., 1. / 200.);
+                let (a, b) = (act.pose(t).feet[foot], act.pose(t + dt).feet[foot]);
+                if a[1] > 3.001 || b[1] > 3.001 { continue; }
+                down += 1;
+                assert!((a[0] + t * act.stride() - b[0] - (t + dt) * act.stride()).abs() < 0.02, "{act:?} slides at {t}");
+            }
+            assert!(down > 60, "{act:?} never stands");
+        }
+    }
+}
+
+#[test]
+fn limbs_keep_their_length_and_actions_join() {
+    use game_kit::rig::{solve, Act};
+    let d = |a: [f32; 3], b: [f32; 3]| (0..3).map(|i| (a[i] - b[i]).powi(2)).sum::<f32>().sqrt();
+    for act in Act::ALL {
+        for i in 0..=60 {
+            let j = solve(&act.pose(i as f32 / 60.));
+            for l in j.legs { assert!((d(l[0], l[1]) - 20.).abs() < 0.05 && (d(l[1], l[2]) - 20.).abs() < 0.05, "{act:?}"); }
+            for l in j.arms { assert!((d(l[0], l[1]) - 15.).abs() < 0.05 && (d(l[1], l[2]) - 15.).abs() < 0.05, "{act:?}"); }
+        }
+        if act.loops() { assert!(d(act.pose(0.).feet[0], act.pose(0.9999).feet[0]) < 0.1, "{act:?} jumps at the loop"); }
+    }
+    // the crate is lifted into the pose it is carried in
+    assert!(d(Act::Lift.pose(1.).hands[0], Act::Carry.pose(0.).hands[0]) < 0.1);
+}
+
+#[test]
+fn baked_actions_are_the_same_each_time_and_fit() {
+    use game_kit::rig::{bake, Act, LOOK, VIEWS};
+    let make = || atlas::pack(bake(&Act::ALL, &VIEWS, 1., &LOOK)).unwrap();
+    let ((a, ja), (b, jb)) = (make(), make());
+    assert_eq!((ja.matches("hero_").count(), a.width() <= 2048), (Act::ALL.iter().map(|a| a.frames()).sum::<usize>() * VIEWS.len(), true));
+    assert!(a.data() == b.data() && ja == jb);
+}
+
+#[test]
+fn a_faint_glow_is_still_seen() {
+    let mut p = game_kit::pen::Pen::new("g", 40., 40., 1.);
+    p.glow(20., 20., 18., 18., 0xffffff, 0.05);
+    assert!(p.pm.pixel(20, 20).unwrap().alpha() > 5);
+}
+
+#[test]
+fn both_hands_stay_on_the_broom() {
+    use game_kit::rig::{solve, Act};
+    for i in 0..60 {
+        let j = solve(&Act::Sweep.pose(i as f32 / 60.));
+        let (a, b) = (j.arms[0][2], j.arms[1][2]);
+        let d = (0..3).map(|k| (a[k] - b[k]).powi(2)).sum::<f32>().sqrt();
+        assert!((d - 16.).abs() < 1.5, "hands {d} apart at frame {i}");
+    }
 }

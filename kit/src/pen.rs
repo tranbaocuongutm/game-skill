@@ -96,18 +96,37 @@ impl Pen {
         self.shape(&pts, true, rgb);
     }
 
+    /// A bent limb, rope or branch: one thick line with a lit side, so joints never show a seam.
+    pub fn limb(&mut self, pts: &[(f32, f32)], w: f32, rgb: u32) {
+        let t = Transform::from_scale(self.scale, self.scale);
+        let mut draw = |off: f32, w: f32, rgb: u32| {
+            let mut b = PathBuilder::new();
+            b.move_to(pts[0].0 - off, pts[0].1 - off);
+            for i in 1..pts.len() {
+                let (a, c) = (pts[i], pts[(i + 1).min(pts.len() - 1)]);
+                // round the bend but keep the last point exact
+                if i + 1 < pts.len() { let k = if i + 2 < pts.len() { 0.5 } else { 0.35 }; b.quad_to(a.0 - off, a.1 - off, a.0 + (c.0 - a.0) * k - off, a.1 + (c.1 - a.1) * k - off); } else { b.line_to(a.0 - off, a.1 - off); }
+            }
+            let s = Stroke { width: w, line_cap: LineCap::Round, line_join: LineJoin::Round, ..Default::default() };
+            if let Some(p) = b.finish() { self.pm.stroke_path(&p, &Self::paint(rgb, 1.), &s, t, None); }
+        };
+        if self.line > 0. { draw(0., w + self.line * 2. - 1., self.ink); }
+        if self.shadow { draw(0., w - 1., shade(rgb, -0.32)); draw(w * 0.11, w * 0.74, rgb); } else { draw(0., w - 1., rgb); }
+    }
+
     pub fn rect(&mut self, x: f32, y: f32, w: f32, h: f32, rgb: u32) {
         self.shape(&[(x, y), (x + w, y), (x + w, y + h), (x, y + h)], false, rgb);
     }
 
     /// Soft light or shadow: rings of a faint colour, so it needs no blur.
     pub fn glow(&mut self, x: f32, y: f32, rx: f32, ry: f32, rgb: u32, a: f32) {
-        const RINGS: usize = 40;
-        for i in 0..RINGS {
-            let k = 1. - i as f32 / RINGS as f32;
+        // a ring fainter than one step of 255 would vanish, so faint light gets fewer rings
+        let rings = ((a * 180.) as usize).clamp(3, 40);
+        for i in 0..rings {
+            let k = 1. - i as f32 / rings as f32;
             let Some(r) = Rect::from_xywh(x - rx * k, y - ry * k, rx * k * 2., ry * k * 2.) else { continue };
             if let Some(p) = PathBuilder::from_oval(r) {
-                self.pm.fill_path(&p, &Self::paint(rgb, a / RINGS as f32 * 1.8), FillRule::Winding, Transform::from_scale(self.scale, self.scale), None);
+                self.pm.fill_path(&p, &Self::paint(rgb, (a / rings as f32 * 1.8).max(1.01 / 255.)), FillRule::Winding, Transform::from_scale(self.scale, self.scale), None);
             }
         }
     }

@@ -48,6 +48,21 @@ Skill bắt AI làm theo thứ tự này, vì sai ở bước đầu thì sửa 
 | ![Nét và bóng đất](docs/stage-4.png) | **4. Nét và mặt đất.** Vật ở gần có nét viền, dưới chân có bóng. |
 | ![Hoàn thiện](docs/stage-5.png) | **5. Ánh sáng và không khí.** Quầng sáng, lớp mờ xa, vài thứ nhỏ chuyển động. |
 
+## Dạy cả cách vẽ
+
+Mọi hình dưới đây đều do mã trong repo này vẽ ra.
+
+| | |
+|---|---|
+| ![Hành động](docs/actions.gif) | **[Hành động](skills/game-skill/references/action.md).** Mười hành động, mỗi tư thế khoảng hai chục con số. Một tư thế ra mọi hướng nhìn, mọi bộ đồ. |
+| ![Chuyển động](docs/spacing.gif) | **[Chuyển động](skills/game-skill/references/animate.md).** Cùng một quãng đường, bốn cách đi. Chỉ khác nhịp mà ra cứng, êm, lanh hay nặng. |
+| ![Sprite](docs/sprites.png) | **[Sprite](skills/game-skill/references/sprites.md).** Từ khớp xương tới nhân vật, năm hướng, các giai đoạn của cây, bốn bộ dạng từ một thân. |
+| ![Bối cảnh](docs/parallax.gif) | **[Bối cảnh](skills/game-skill/references/scenes.md).** Sáu lớp chạy sáu tốc độ, càng xa càng mờ sương. |
+| ![Không khí](docs/scenes.png) | **[Không khí](skills/game-skill/references/scenes.md).** Từng lớp riêng, rồi cùng một cảnh lúc ban ngày, hoàng hôn và đêm. |
+| ![Khối và chất liệu](docs/draw2d.png) | **[Khối và chất liệu](skills/game-skill/references/draw2d.md).** Sáu bước từ bóng dáng tới có khối. Rồi đất, kim loại, kính, gỗ, rêu, nước. |
+| ![3D](docs/draw3d.gif) | **[3D](skills/game-skill/references/draw3d.md).** Một góc nhỏ 3.006 tam giác chưa kể mặt biển, dựng và chiếu sáng bằng mã trong Godot. |
+| ![3D, từng bước](docs/draw3d.png) | **[3D, từng bước](skills/game-skill/references/draw3d.md).** Khối, dáng, màu, ánh sáng, không khí. Rồi cùng cảnh đó về đêm, chỉ đổi ánh sáng. |
+
 ## Nhanh, có số đo
 
 ![Biểu đồ: mỗi hình một ảnh 26,4 ms, MultiMesh bằng GDScript 10,7, chung atlas 7,9, MultiMesh bằng Rust 4,4, chuyển động trong shader 4,2](docs/speed.svg)
@@ -63,14 +78,14 @@ Biểu đồ đo số mili giây mỗi khung khi vẽ 10.000 hình động, càn
 | **Chỉ đạo** | [tư duy làm game](skills/game-skill/references/think.md) · [chiến lược](skills/game-skill/references/strategy.md) · [ý tưởng](skills/game-skill/references/idea.md) · [vận hành studio](skills/game-skill/references/studio.md) | một trang ghi rõ làm game nào, lớn cỡ nào, khi nào dừng |
 | **Thiết kế** | [màn chơi](skills/game-skill/references/levels.md) · [cân bằng](skills/game-skill/references/balance.md) · [cốt truyện](skills/game-skill/references/story.md) · [điều khiển](skills/game-skill/references/feel.md) | lựa chọn luôn đáng cân nhắc, có mô phỏng chứng minh |
 | **Kỹ thuật** | [kiến trúc](skills/game-skill/references/code.md) · [bộ nhớ](skills/game-skill/references/memory.md) · [nhân vật AI](skills/game-skill/references/actors.md) · [nhiều người chơi](skills/game-skill/references/network.md) | luật chơi kiểm được, bộ nhớ được trả lại |
-| **Mỹ thuật** | [phác thảo](skills/game-skill/references/sketch.md) · [vẽ](skills/game-skill/references/draw.md) · [3D](skills/game-skill/references/models3d.md) · [phân loại](skills/game-skill/references/assets.md) · [render](skills/game-skill/references/render.md) · [chuyển động](skills/game-skill/references/motion.md) | một phong cách, nằm trong ngân sách khung hình |
+| **Mỹ thuật** | [phác thảo](skills/game-skill/references/sketch.md) · [vẽ bằng mã](skills/game-skill/references/draw.md) · [2D](skills/game-skill/references/draw2d.md) · [sprite](skills/game-skill/references/sprites.md) · [bối cảnh](skills/game-skill/references/scenes.md) · [3D](skills/game-skill/references/draw3d.md) · [mô hình 3D](skills/game-skill/references/models3d.md) · [hành động](skills/game-skill/references/action.md) · [diễn hoạt](skills/game-skill/references/animate.md) · [đến và đi](skills/game-skill/references/motion.md) · [phân loại](skills/game-skill/references/assets.md) · [render](skills/game-skill/references/render.md) | một phong cách, nằm trong ngân sách khung hình |
 | **Giao diện** | [màn hình, âm thanh](skills/game-skill/references/ui-audio.md) · [dễ tiếp cận, đa ngôn ngữ](skills/game-skill/references/access.md) | ai cũng đọc được và chơi được |
 | **Phát hành** | [đánh giá](skills/game-skill/references/review.md) · [hậu kiểm](skills/game-skill/references/verify.md) · [nhiều phiên bản](skills/game-skill/references/builds.md) · [ra mắt](skills/game-skill/references/launch.md) · [sau phát hành](skills/game-skill/references/live.md) | bằng chứng, bản phát hành, và đường lui |
 | **Tự học** | [cải tiến](skills/game-skill/references/evolve.md) | skill tốt hơn lúc đầu |
 
 Tra khi cần: [Godot 4.8](skills/game-skill/references/godot-48.md) · [Rust trong Godot](skills/game-skill/references/gdext.md) · [wgpu 31, Bevy 0.20](skills/game-skill/references/rust-engines.md) · [xuất web](skills/game-skill/references/web.md)
 
-**Ít tốn token.** [Trang điều hướng](skills/game-skill/SKILL.md) khoảng 1.300 token. Mỗi trang còn lại dưới 1.800, chỉ mở khi tới giai đoạn đó. CI tự kiểm mức này.
+**Ít tốn token.** [Trang điều hướng](skills/game-skill/SKILL.md) khoảng 1.400 token. Mỗi trang còn lại dưới 1.800, chỉ mở khi tới giai đoạn đó. CI tự kiểm mức này.
 
 ## Một game, nhiều phiên bản
 
@@ -95,6 +110,8 @@ cargo run --release -- audit /tmp/art/contact.png
 | Lệnh | Việc |
 |---|---|
 | `demo` | vẽ bộ hình mẫu, atlas và tờ xem chung |
+| `actions` | vẽ sẵn một nhân vật: 10 hành động, 5 hướng |
+| `look` | một ảnh ở dạng màu, xám, bóng đen và thu nhỏ |
 | `pack` | cắt viền các file PNG rồi gom vào atlas |
 | `sheet` | xếp mọi PNG lên một trang |
 | `audit` | tương phản, bảng màu, độ phủ bằng số |

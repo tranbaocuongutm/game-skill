@@ -70,3 +70,34 @@ pub fn png_size(bytes: &[u8]) -> Option<(u32, u32)> {
     (bytes.starts_with(b"\x89PNG\r\n\x1a\n") && bytes.get(12..16)? == b"IHDR").then_some(())?;
     Some((n(16)?, n(20)?))
 }
+
+/// Four eye tests side by side: colour, grey (values), black (silhouette, only with transparency), and 64 px tall.
+pub fn look(src: &tiny_skia::Pixmap) -> tiny_skia::Pixmap {
+    use tiny_skia::*;
+    let (w, h) = (src.width(), src.height());
+    let solid = src.pixels().iter().all(|p| p.alpha() == 255);
+    let mut views = vec![src.clone()];
+    let map = |f: &dyn Fn(u8, u8, u8, u8) -> u8| { let mut o = src.clone(); for p in o.data_mut().chunks_exact_mut(4) { let v = f(p[0], p[1], p[2], p[3]); p[..3].fill(v); } o };
+    views.push(map(&|r, g, b, _| (r as f32 * 0.2126 + g as f32 * 0.7152 + b as f32 * 0.0722).round() as u8));
+    if !solid { views.push(map(&|_, _, _, _| 0)); }
+    let mut out = Pixmap::new((w + 8) * (views.len() as u32 + 1) - 8, h).expect("too large");
+    out.fill(Color::from_rgba8(214, 209, 200, 255));
+    let paint = PixmapPaint::default();
+    for (i, v) in views.iter().enumerate() { out.draw_pixmap((i as u32 * (w + 8)) as i32, 0, v.as_ref(), &paint, Transform::identity(), None); }
+    let k = (64. / h as f32).min(1.);
+    let mut tiny = Pixmap::new((w as f32 * k).ceil() as u32, (h as f32 * k).ceil() as u32).unwrap();
+    // average whole blocks: plain filtering would skip pixels
+    let step = 1. / k;
+    for y in 0..tiny.height() { for x in 0..tiny.width() {
+        let (mut s, mut n) = ([0u32; 4], 0);
+        for sy in (y as f32 * step) as u32..(((y + 1) as f32 * step) as u32).min(h) { for sx in (x as f32 * step) as u32..(((x + 1) as f32 * step) as u32).min(w) {
+            let i = ((sy * w + sx) * 4) as usize;
+            (0..4).for_each(|c| s[c] += src.data()[i + c] as u32);
+            n += 1;
+        } }
+        let i = ((y * tiny.width() + x) * 4) as usize;
+        if n > 0 { (0..4).for_each(|c| tiny.data_mut()[i + c] = (s[c] / n) as u8); }
+    } }
+    out.draw_pixmap((views.len() as u32 * (w + 8)) as i32, 0, tiny.as_ref(), &paint, Transform::identity(), None);
+    out
+}

@@ -48,6 +48,21 @@ The skill makes an agent work in this order, because mistakes are cheapest at th
 | ![Line and ground shadow](docs/stage-4.png) | **4. Line and ground.** Ink on near things, a shadow under each. |
 | ![Finished](docs/stage-5.png) | **5. Light and air.** Glow, haze, and small things that move. |
 
+## It teaches drawing
+
+Every picture here comes from code in this repo.
+
+| | |
+|---|---|
+| ![Actions](docs/actions.gif) | **[Actions](skills/game-skill/references/action.md).** Ten actions, about twenty numbers per pose. One pose gives every side and every costume. |
+| ![Motion](docs/spacing.gif) | **[Motion](skills/game-skill/references/animate.md).** The same trip four times. Spacing alone makes it stiff, calm, lively or heavy. |
+| ![Sprites](docs/sprites.png) | **[Sprites](skills/game-skill/references/sprites.md).** From joints to a finished character, five directions, the states of a plant, four looks from one body. |
+| ![Places](docs/parallax.gif) | **[Places](skills/game-skill/references/scenes.md).** Six layers at six speeds, and haze that grows with distance. |
+| ![Mood](docs/scenes.png) | **[Mood](skills/game-skill/references/scenes.md).** Each layer alone, then one scene by day, at dusk and at night. |
+| ![Form and material](docs/draw2d.png) | **[Form and material](skills/game-skill/references/draw2d.md).** Six steps from silhouette to weight. Then clay, metal, glass, wood, moss, water. |
+| ![3D](docs/draw3d.gif) | **[3D](skills/game-skill/references/draw3d.md).** A place of 3,006 triangles, sea not counted, built and lit by code in Godot. |
+| ![3D, step by step](docs/draw3d.png) | **[3D, step by step](skills/game-skill/references/draw3d.md).** Blocks, shapes, colour, light, air. Then the same place at night, by changing only the light. |
+
 ## Fast, with numbers
 
 ![Bar chart: a texture each 26.4 ms, MultiMesh from GDScript 10.7, shared atlas 7.9, MultiMesh from Rust 4.4, moved in the shader 4.2](docs/speed.svg)
@@ -63,14 +78,14 @@ Sharing one atlas is most of the win. A MultiMesh filled from GDScript, which is
 | **Direct** | [why games work](skills/game-skill/references/think.md) · [strategy](skills/game-skill/references/strategy.md) · [idea](skills/game-skill/references/idea.md) · [running the studio](skills/game-skill/references/studio.md) | a page that says which game, how big, and when to stop |
 | **Design** | [levels](skills/game-skill/references/levels.md) · [balance](skills/game-skill/references/balance.md) · [story](skills/game-skill/references/story.md) · [controls](skills/game-skill/references/feel.md) | choices that stay interesting, shown by simulation |
 | **Build** | [architecture](skills/game-skill/references/code.md) · [memory](skills/game-skill/references/memory.md) · [AI characters](skills/game-skill/references/actors.md) · [multiplayer](skills/game-skill/references/network.md) | rules you can test, memory that comes back |
-| **Art** | [sketch](skills/game-skill/references/sketch.md) · [draw](skills/game-skill/references/draw.md) · [3D](skills/game-skill/references/models3d.md) · [sort](skills/game-skill/references/assets.md) · [render](skills/game-skill/references/render.md) · [motion](skills/game-skill/references/motion.md) | one look, inside the frame budget |
+| **Art** | [sketch](skills/game-skill/references/sketch.md) · [art by code](skills/game-skill/references/draw.md) · [2D](skills/game-skill/references/draw2d.md) · [sprites](skills/game-skill/references/sprites.md) · [backgrounds](skills/game-skill/references/scenes.md) · [3D](skills/game-skill/references/draw3d.md) · [3D models](skills/game-skill/references/models3d.md) · [action poses](skills/game-skill/references/action.md) · [animation](skills/game-skill/references/animate.md) · [arrivals, exits](skills/game-skill/references/motion.md) · [sort](skills/game-skill/references/assets.md) · [render](skills/game-skill/references/render.md) | one look, inside the frame budget |
 | **Interface** | [screens, sound](skills/game-skill/references/ui-audio.md) · [access, languages](skills/game-skill/references/access.md) | a game everyone can read and play |
 | **Ship** | [review](skills/game-skill/references/review.md) · [verify](skills/game-skill/references/verify.md) · [many versions](skills/game-skill/references/builds.md) · [launch](skills/game-skill/references/launch.md) · [after release](skills/game-skill/references/live.md) | proof, releases, and a way back |
 | **Learn** | [evolve](skills/game-skill/references/evolve.md) | a better skill than before |
 
 Look up when needed: [Godot 4.8](skills/game-skill/references/godot-48.md) · [Rust in Godot](skills/game-skill/references/gdext.md) · [wgpu 31, Bevy 0.20](skills/game-skill/references/rust-engines.md) · [web export](skills/game-skill/references/web.md)
 
-**Light on tokens.** The [router](skills/game-skill/SKILL.md) is about 1,300 tokens. Each page is under 1,800 and is opened only when its stage comes. A check in CI keeps it that way.
+**Light on tokens.** The [router](skills/game-skill/SKILL.md) is about 1,400 tokens. Each page is under 1,800 and is opened only when its stage comes. A check in CI keeps it that way.
 
 ## One game, many versions
 
@@ -95,6 +110,8 @@ cargo run --release -- audit /tmp/art/contact.png
 | Command | Does |
 |---|---|
 | `demo` | draws the sample art, atlas and contact sheet |
+| `actions` | bakes one character: 10 actions from 5 sides |
+| `look` | one picture in colour, grey, black and tiny |
 | `pack` | trims PNG files and packs them into an atlas |
 | `sheet` | puts every PNG on one page |
 | `audit` | contrast, palette and coverage as numbers |
