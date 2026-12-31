@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Milliseconds per frame for 10,000 moving sprites. A texture each 26.4, MultiMesh from GDScript 10.7, shared atlas 7.9, MultiMesh from Rust 4.4, moved in the shader 4.2.">
+<rect width="960" height="330" rx="14" fill="#fcfcfb"/>
+<text x="32" y="44" font-size="22" font-weight="600" fill="#1f1d2b">10,000 moving sprites: milliseconds per frame</text>
+<text x="32" y="69" font-size="15" fill="#5f5d6b">Shorter is better. Godot 4.8, one laptop, median of 3 runs. Same scene in every row.</text>
+<g font-size="16" fill="#1f1d2b" text-anchor="end">
+<text x="318" y="112">Sprite2D, a texture each</text><text x="318" y="155">MultiMesh filled by GDScript</text><text x="318" y="198">Sprite2D, shared atlas</text><text x="318" y="241">MultiMesh filled by Rust</text><text x="318" y="284">MultiMesh moved in its shader</text>
+</g>
+<path d="M334 90V300" stroke="#cfcdd6"/>
+<g fill="#2a78d6">
+<path d="M335 96h405a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-405z"/>
+<path d="M335 139h162a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-162z"/>
+<path d="M335 182h118a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-118z"/>
+<path d="M335 225h64a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-64z"/>
+<path d="M335 268h61a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-61z"/>
+</g>
+<g font-size="16" font-weight="600" fill="#1f1d2b">
+<text x="754" y="112">26.4<tspan font-weight="400" fill="#5f5d6b"> · 8,773 draw calls</tspan></text>
+<text x="511" y="155">10.7<tspan font-weight="400" fill="#5f5d6b"> · 1 draw call</tspan></text>
+<text x="467" y="198">7.9<tspan font-weight="400" fill="#5f5d6b"> · 1 draw call</tspan></text>
+<text x="413" y="241">4.4<tspan font-weight="400" fill="#5f5d6b"> · 1 draw call</tspan></text>
+<text x="410" y="284">4.2<tspan font-weight="400" fill="#5f5d6b"> · 1 draw call</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+[package]
+name = "game-kit"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Draw game art in code, pack it, look at it, and measure it"
+
+[dependencies]
+tiny-skia = "0.11"
+
+[profile.release]
+opt-level = 3
+strip = true

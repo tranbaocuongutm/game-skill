@@ -1,0 +1,11 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.6
+
+[libraries]
+macos.release = "res://rust/target/release/libswarm.dylib"
+macos.debug = "res://rust/target/release/libswarm.dylib"
+linux.release = "res://rust/target/release/libswarm.so"
+linux.debug = "res://rust/target/release/libswarm.so"
+windows.release = "res://rust/target/release/swarm.dll"
+windows.debug = "res://rust/target/release/swarm.dll"

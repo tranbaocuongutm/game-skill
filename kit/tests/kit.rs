@@ -1,0 +1,81 @@
+use game_kit::{atlas::{self, Sprite}, demo, measure};
+use tiny_skia::{Color, Pixmap};
+
+fn solid(name: &str, w: u32, h: u32, v: u8) -> Sprite {
+    let mut p = Pixmap::new(w, h).unwrap();
+    p.fill(Color::from_rgba8(v, v, v, 255));
+    Sprite { name: name.into(), pm: p, ax: 0., ay: 0. }
+}
+
+fn rects(json: &str) -> Vec<[u32; 4]> {
+    json.lines().filter_map(|l| l.split_once(":[")).filter(|(n, _)| !n.contains("size")).map(|(_, r)| {
+        let v: Vec<f32> = r.trim_end_matches([']', ',']).split(',').map(|n| n.parse().unwrap()).collect();
+        [v[0] as u32, v[1] as u32, v[2] as u32, v[3] as u32]
+    }).collect()
+}
+
+#[test]
+fn drawing_is_repeatable() {
+    let (a, b) = (atlas::pack(demo::all(1.)).unwrap(), atlas::pack(demo::all(1.)).unwrap());
+    assert_eq!(a.1, b.1);
+    assert_eq!(a.0.data(), b.0.data());
+}
+
+#[test]
+fn packed_sprites_never_touch_and_sit_on_even_pixels() {
+    let all: Vec<_> = (0..200).map(|i| solid(&format!("s{i}"), 5 + i * 7 % 61, 3 + i * 13 % 47, 200)).collect();
+    let (sheet, json) = atlas::pack(all).unwrap();
+    let r = rects(&json);
+    assert_eq!(r.len(), 200);
+    for (i, a) in r.iter().enumerate() {
+        assert!(a[0] % 2 == 0 && a[1] % 2 == 0);
+        assert!(a[0] + a[2] <= sheet.width() && a[1] + a[3] <= sheet.height());
+        for b in &r[..i] {
+            let apart = a[0] + a[2] + 2 <= b[0] || b[0] + b[2] + 2 <= a[0] || a[1] + a[3] + 2 <= b[1] || b[1] + b[3] + 2 <= a[1];
+            assert!(apart, "{a:?} {b:?}");
+        }
+    }
+}
+
+#[test]
+fn pack_refuses_what_it_cannot_do() {
+    assert!(atlas::pack(vec![]).is_err());
+    assert!(atlas::pack(vec![solid("a", 4, 4, 0), solid("b", 9, 9, 0), solid("a", 5, 5, 0)]).is_err());
+    assert!(atlas::pack(vec![solid("big", atlas::MAX, 8, 0)]).is_err());
+}
+
+#[test]
+fn trim_keeps_the_anchor_on_the_same_pixel() {
+    let mut p = Pixmap::new(20, 20).unwrap();
+    p.fill_rect(tiny_skia::Rect::from_xywh(6., 4., 8., 12.).unwrap(), &Default::default(), Default::default(), None);
+    let s = Sprite::trim("s", &p, 0.5, 0.8);
+    assert_eq!((s.pm.width(), s.pm.height(), s.ax, s.ay), (8, 12, 4., 12.));
+}
+
+#[test]
+fn diff_sees_a_change_and_ignores_none() {
+    let (a, mut b) = (solid("a", 10, 10, 90).pm, solid("b", 10, 10, 90).pm);
+    assert_eq!(measure::diff(&a, &b).unwrap().changed, 0.);
+    b.data_mut()[0] = 255;
+    assert_eq!(measure::diff(&a, &b).unwrap().changed, 1.);
+    assert!(measure::diff(&a, &solid("c", 9, 10, 0).pm).is_err());
+}
+
+#[test]
+fn audit_flags_a_flat_image_and_passes_the_demo() {
+    assert!(!measure::audit(&solid("a", 10, 10, 90).pm).smells().is_empty());
+    let page = atlas::pack(demo::all(2.)).unwrap().0;
+    assert_eq!(measure::audit(&page).smells(), Vec::<&str>::new());
+}
+
+#[test]
+fn audit_ignores_soft_edges_but_not_a_real_rainbow() {
+    let scene = Pixmap::load_png("../docs/scene.png").unwrap();
+    assert_eq!(measure::audit(&scene).smells(), Vec::<&str>::new());
+    let mut p = Pixmap::new(64, 4).unwrap();
+    for (i, c) in p.data_mut().chunks_exact_mut(4).enumerate() {
+        let x = (i % 64) as u8;
+        c.copy_from_slice(&[(x & 3) * 80, (x >> 2 & 3) * 80, (x >> 4) * 80, 255]);
+    }
+    assert!(measure::audit(&p).smells().iter().any(|s| s.contains("palette")));
+}
